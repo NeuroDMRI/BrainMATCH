@@ -1,0 +1,44 @@
+# BrainMATCH Structural Multi-Atlas Configuration (aparc.a2009s+aseg, wmparc, cortical ribbon)
+
+protocol: structural_multi_atlas
+
+checkpoints:
+  stage1: checkpoints/stage1_encoder.pth
+  stage2: checkpoints/stage2_matcher.pth
+  stage3: checkpoints/stage3_shared_decoder.pth
+
+model:
+  stage1_config: configs/stage1_encoder.yaml
+  stage2_config: configs/stage2_matcher.yaml
+  in_channels: 1
+  feature_size: 48
+  matcher_channels: 192
+  fusion_hidden_channels: 192
+  fusion_levels: [0]
+  atlas_private_blocks: 1
+  norm_name: instance
+
+data:
+  data_dir: data/subjects
+  support_subjects_file: data/splits/support.txt
+  query_subjects_file: data/splits/query.txt
+  image_name: brain.mgz
+  img_size: 256
+  atlases:
+    - name: wmparc
+      key: wmparc
+      label_mapping_file: assets/label_maps/structural/wmparc.json
+    - name: aparc.a2009s+aseg
+      key: aparc2009
+      label_mapping_file: assets/label_maps/structural/aparc2009.json
+    - name: ribbon
+      key: ribbon
+      label_mapping_file: assets/label_maps/structural/ribbon.json
+
+inference:
+  device: cuda
+  amp: true
+  patch_size: [128, 128, 128]
+  stride: [64, 64, 64]
+  blend: hann
+  cpu_half: true

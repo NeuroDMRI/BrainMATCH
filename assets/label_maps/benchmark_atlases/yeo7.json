@@ -1,0 +1,17 @@
+{
+  "atlas_name": "Yeo7_cortex",
+  "key": "yeo7_cortex",
+  "num_foreground_regions": 7,
+  "num_classes": 8,
+  "mapping": {
+    "0": 0,
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 4,
+    "5": 5,
+    "6": 6,
+    "7": 7
+  },
+  "note": "Yeo 7-network cortical parcellation (7 bihemispheric intrinsic connectivity networks excluding medial wall; 8 output channels)."
+}

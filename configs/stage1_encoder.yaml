@@ -1,0 +1,26 @@
+# BrainMATCH Stage 1: 3D Swin-FPN Anatomical Encoder and Feature-Space Registration Head
+
+model:
+  in_channels: 1
+  feature_size: 48
+  fpn_levels: [0, 1, 2, 3, 4]
+  fpn_out_channels: 192
+  fpn_residual_level: 0
+  fpn_init_scale: 0.5
+  fpn_plus_init_scale: 1.0
+  fpn_blocks: 3
+  fpn_expansion: 2
+  fpn_output_level: 0
+  registration_embed_channels: 48
+  registration_base_channels: 48
+  registration_max_flow: 6.0
+  patch_size: 2
+  window_size: 7
+  depths: [2, 2, 6, 2]
+  num_heads: [3, 6, 12, 24]
+  mlp_ratio: 4.0
+  qkv_bias: true
+  patch_norm: false
+  use_checkpoint: false
+  use_v2: false
+  normalize: true

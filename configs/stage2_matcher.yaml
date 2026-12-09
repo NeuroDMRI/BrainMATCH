@@ -1,0 +1,14 @@
+# BrainMATCH Stage 2: 3-Layer Bidirectional Linear Transformer Matcher
+
+model:
+  feature_channels: 192
+  match_dim: 192
+  value_dim: 48
+  num_heads: 8
+  num_layers: 3
+  two_way_scale: 0.10
+  max_mask_labels: 2048
+  coord_embed_scale: 1.0
+  dropout: 0.0
+  match_grid_size: [32, 32, 32]
+  support_coord_source: query

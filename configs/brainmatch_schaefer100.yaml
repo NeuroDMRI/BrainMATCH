@@ -1,0 +1,39 @@
+# BrainMATCH Schaefer-100 Cortical Parcellation Configuration (100 parcels + background = 101 channels)
+
+protocol: schaefer100
+
+checkpoints:
+  stage1: checkpoints/stage1_encoder.pth
+  stage2: checkpoints/stage2_matcher.pth
+  stage3: checkpoints/stage3_schaefer100_5shot.pth
+
+model:
+  stage1_config: configs/stage1_encoder.yaml
+  stage2_config: configs/stage2_matcher.yaml
+  in_channels: 1
+  feature_size: 48
+  matcher_channels: 192
+  fusion_hidden_channels: 192
+  fusion_levels: [0]
+  atlas_private_blocks: 1
+  norm_name: instance
+
+data:
+  data_dir: demo_data/schaefer100/data
+  support_subjects_file: demo_data/schaefer100/splits/support_1shot.txt
+  query_subjects_file: demo_data/schaefer100/splits/query_1subject.txt
+  image_name: brain.mgz
+  img_size: 256
+  atlases:
+    - name: Schaefer100_cortex
+      key: schaefer100_cortex
+      label_mapping_file: assets/label_maps/benchmark_atlases/schaefer100.json
+
+inference:
+  device: cuda
+  amp: true
+  fixed_support_subject: "100307"
+  patch_size: [128, 128, 128]
+  stride: [64, 64, 64]
+  blend: hann
+  cpu_half: true

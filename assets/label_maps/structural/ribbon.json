@@ -1,0 +1,14 @@
+{
+  "atlas_name": "ribbon",
+  "key": "ribbon",
+  "num_foreground_regions": 4,
+  "num_classes": 5,
+  "mapping": {
+    "0": 0,
+    "2": 1,
+    "3": 2,
+    "41": 3,
+    "42": 4
+  },
+  "note": "FreeSurfer cortical ribbon volumetric parcellation (4 foreground structures; 5 output channels)."
+}
