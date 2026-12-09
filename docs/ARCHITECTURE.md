@@ -11,9 +11,9 @@ This document details the exact three-stage architecture implemented in `brainma
 | **Stage 1a** | `Stage1AnatomicalEncoder.backbone` (3D Swin Transformer) | Query / Support crop `(B, 1, 128, 128, 128)` | 5 multiscale states $H_0..H_4$: `(48, 64³)`, `(96, 32³)`, `(192, 16³)`, `(384, 8³)`, `(768, 4³)` |
 | **Stage 1b** | `Stage1AnatomicalEncoder.fpn` (3D FPN Neck) | $H_0..H_4$ | $F_q, F_s \in \mathbb{R}^{B \times 192 \times 64 \times 64 \times 64}$ |
 | **Stage 1c** | `FeatureRegistrationHead3D` (3-level 3D U-Net) | $[F_q, F_s, \lvert F_q - F_s\rvert, F_q \odot F_s]$ at `64³` | Bounded flow $\varphi = 6.0\tanh(\cdot) \in \mathbb{R}^{B \times 3 \times 64^3}$; warped $F_s^* = F_s \circ \varphi$ |
-| **Stage 2a** | Deformation-Guided Tokenization (`32³`) | $F_q, F_s^*$ (trilinear $\to 32^3$), warped integer label $\tilde{Y}_s$ (nearest $\to 32^3$), shared query bbox coords $P_q$ | Query tokens $Q_0 = \operatorname{Proj}_q(F_q) + P_q$, Support memory $M_s = \operatorname{Proj}_s(F_s^*) + \operatorname{Smooth}(\operatorname{Emb}(\tilde{Y}_s)) + P_q$ (`32,768 × 192`) |
+| **Stage 2a** | Deformation-Guided Tokenization (`32³`) | $F_q, F_s^*$ (trilinear $\to 32^3$), warped integer label $\tilde{Y}_s$ (nearest $\to 32^3$), shared query bbox coords $P_q$ | Query tokens $Q_0 = \mathrm{Proj}_q(F_q) + P_q$, Support memory $M_s = \mathrm{Proj}_s(F_s^*) + \mathrm{Smooth}(\mathrm{Emb}(\tilde{Y}_s)) + P_q$ (`32,768 × 192`) |
 | **Stage 2b** | `LinearBidirectionalMatcher` (3 Bidirectional Layers) | $(Q_0, M_s)$ | Support-conditioned evidence volume $E_{\text{match}} \in \mathbb{R}^{B \times 192 \times 32 \times 32 \times 32}$ |
-| **Stage 3a** | `make_fusion_adapter` (Level-0 Injection) | $\operatorname{Up}_{64^3}(E_{\text{match}})$ (`192 × 64³`) $\oplus H_0$ (`48 × 64³`) | Fused level-0 state $H_0' \in \mathbb{R}^{B \times 48 \times 64 \times 64 \times 64}$ |
+| **Stage 3a** | `make_fusion_adapter` (Level-0 Injection) | $\mathrm{Up}_{64^3}(E_{\text{match}})$ (`192 × 64³`) $\oplus H_0$ (`48 × 64³`) | Fused level-0 state $H_0' \in \mathbb{R}^{B \times 48 \times 64 \times 64 \times 64}$ |
 | **Stage 3b** | `SwinUNETRDecoder3D` (Shared U-Net Decoder) | Query crop + $[H_0', H_1, H_2, H_3, H_4]$ | Full-resolution decoded features `(B, 48, 128, 128, 128)` |
 | **Stage 3c** | `AtlasPredictionHead3D` | Full-resolution decoded features | Class logits `(B, C, 128, 128, 128)` |
 
@@ -42,7 +42,7 @@ This document details the exact three-stage architecture implemented in `brainma
   - Each layer updates the query stream (`Query Self-Attn → Q-to-S Cross-Attn → Query MLP`) followed by a damped support-stream update scaled by `two_way_scale = 0.10` (`Support Self-Attn → S-to-Q Cross-Attn → Support MLP`).
   - Attention uses kernelized linear attention in 32-bit floating-point precision (autocast disabled inside the kernel step):
 
-    $$\operatorname{LinAttn}(Q, K, V) = \frac{\psi(Q)\bigl(\psi(K)^\top V\bigr)}{\psi(Q)\sum_{j=1}^{N}\psi(K_j) + \varepsilon}, \qquad \psi(x) = \operatorname{ELU}(x) + 1$$
+    $$\mathrm{LinAttn}(Q, K, V) = \frac{\psi(Q)\bigl(\psi(K)^\top V\bigr)}{\psi(Q)\sum_{j=1}^{N}\psi(K_j) + \varepsilon}, \qquad \psi(x) = \mathrm{ELU}(x) + 1$$
 
     reducing complexity over $N = 32{,}768$ tokens from $O(N^2 d)$ to $O(N d^2)$.
 
