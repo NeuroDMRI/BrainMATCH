@@ -190,5 +190,5 @@
     "5001": 183,
     "5002": 184
   },
-  "note": "FreeSurfer wmparc whole-brain structural volumetric parcellation (184 foreground regions; 185 output channels)."
+  "note": "FreeSurfer wmparc indexed structural table (184 FreeSurfer IDs; 185 output slots including background). During BrainMATCH pretraining and Stage-3 decoder warm-starting, all 68 Desikan-Killiany cortical gray-matter IDs were masked out in loss computation, leaving the 113 non-cortical foreground classes supervised (see benchmark_atlases/wmparc113.json for evaluation)."
 }
