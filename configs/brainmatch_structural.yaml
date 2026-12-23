@@ -25,6 +25,9 @@ data:
   image_name: brain.mgz
   img_size: 256
   atlases:
+    # Note: structural/wmparc.json retains 185 indexed slots (background + 184 FreeSurfer IDs).
+    # During training and decoder warm-starting, all 68 DK cortical gray-matter IDs were masked out
+    # in loss computation, leaving the 113 non-cortical classes supervised (eval: benchmark_atlases/wmparc113.json).
     - name: wmparc
       key: wmparc
       label_mapping_file: assets/label_maps/structural/wmparc.json
