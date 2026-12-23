@@ -1,6 +1,6 @@
 # BrainMATCH Architecture Specification
 
-This document details the exact three-stage architecture implemented in `brainmatch/`, matching Figure 6 and the **Methods** section of *"BrainMATCH enables data-efficient transfer of brain MRI atlases across cohorts and protocols"*.
+This document details the exact three-stage architecture implemented in `brainmatch/`, matching Figure 6 and the **Methods** section of *"BrainMATCH transfers brain atlases across MRI cohorts using five labeled scans"*.
 
 ---
 
@@ -37,6 +37,7 @@ This document details the exact three-stage architecture implemented in `brainma
   - Integer warped support labels $\tilde{Y}_s$ are nearest-neighbor downsampled to `32³`, embedded via a high-capacity learnable lookup table `nn.Embedding(2048, 192)`, and smoothed by a `3×3×3` depthwise-separable block (`DWConv3d(192) → GroupNorm(8, 192) → GELU → Conv3d(192→192, k=1)`).
 - **Hybrid 3D Positional Encoding**:
   - Sum of a learnable 3D tensor `pos_embed` `(1, 192, 16, 32, 32)` (trilinearly interpolated to `32³`) and a whole-brain bounding-box coordinate MLP (`Conv3d(3→192, k=1) → GELU → Conv3d(192→192, k=1)`) operating on crop voxel coordinates normalized to `[-1, 1]` inside the subject's non-zero brain mask bounding box and clipped to `[-1.5, 1.5]`. After registration warping, query and warped support share the query coordinate grid $P_q$.
+- **Saved vs. Routed Parameters**: `stage2_matcher.pth` stores 6.41M parameters including auxiliary projection modules (`decoded_proj`, `s_value_proj`, and `s_refined_value_proj`) used by the Stage 2 training heads as well as the final layer's support-stream update block; Stage 3 consumes only `enhanced_query_features`.
 - **3-Layer Pre-LayerNorm Bidirectional Linear Transformer**:
   - `num_layers=3`, `num_heads=8`, `match_dim=192` (per-head dimension $d_h = 24$), `value_dim=48`, `mlp_ratio=2.0`.
   - Each layer updates the query stream (`Query Self-Attn → Q-to-S Cross-Attn → Query MLP`) followed by a damped support-stream update scaled by `two_way_scale = 0.10` (`Support Self-Attn → S-to-Q Cross-Attn → Support MLP`).
