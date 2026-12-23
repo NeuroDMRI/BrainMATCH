@@ -233,5 +233,5 @@
     "2090": 226,
     "2091": 227
   },
-  "note": "Brainnetome whole-brain parcellation (227 regions integrating 184 cortical parcels, 92 per hemisphere, with 43 ASEG subcortical and ventricular structures; 228 output channels)."
+  "note": "Composite Brainnetome whole-brain mapping (227 regions integrating 184 cortical parcels, 92 per hemisphere, with 43 ASEG subcortical and ventricular structures; 228 output channels). Note: manuscript training and evaluation report the 184 cortical parcels only, excluding the 43 ASEG structures."
 }
