@@ -228,21 +228,6 @@ BrainMATCH/
 └── LICENSE
 ```
 
----
-
-## Citation
-
-If you find BrainMATCH useful in your research, please cite our manuscript:
-
-```bibtex
-@article{guo2026brainmatch,
-  title   = {BrainMATCH enables data-efficient transfer of brain MRI atlases across cohorts and protocols},
-  author  = {Guo, Bocheng and Zhang, Xiyuan and Zhang, Wei and Sun, Mingrui and Wen, Ge and Yu, Lequan and Zhang, Fan},
-  note    = {Manuscript under review},
-  year    = {2026}
-}
-```
-
 ## License
 
 This project is released under the [MIT License](LICENSE).
