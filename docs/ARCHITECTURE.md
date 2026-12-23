@@ -1,6 +1,6 @@
 # BrainMATCH Architecture Specification
 
-This document details the exact three-stage architecture implemented in `brainmatch/`, matching Figure 6 and the **Methods** section of *"BrainMATCH transfers brain atlases across MRI cohorts using five labeled scans"*.
+This document details the exact three-stage architecture implemented in `brainmatch/`, matching Figure 6 and the **Methods** section of *"BrainMATCH transfers diverse brain atlases across MRI cohorts with few labeled scans"*.
 
 ---
 
