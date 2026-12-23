@@ -12,7 +12,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 CKPT_DIR="${REPO_ROOT}/checkpoints"
 RELEASE_TAG="${BRAINMATCH_RELEASE_TAG:-v1.0.0}"
-BASE_URL="${BRAINMATCH_RELEASE_URL:-https://github.com/GBCWORLDWALKER/BrainMATCH/releases/download/${RELEASE_TAG}}"
+BASE_URL="${BRAINMATCH_RELEASE_URL:-https://github.com/NeuroDMRI/BrainMATCH/releases/download/${RELEASE_TAG}}"
 
 MODE="${1:-all}"
 if [[ "${MODE}" == "demo" ]]; then
