@@ -1,6 +1,6 @@
-# BrainMATCH: Transfer of Brain MRI Atlases Across Cohorts Using Five Labeled Scans
+# BrainMATCH: Few-Shot Transfer of Diverse Brain Atlases Across MRI Cohorts
 
-Official code repository for the manuscript **"BrainMATCH transfers brain atlases across MRI cohorts using five labeled scans"** (*Bocheng Guo, Xiyuan Zhang, Wei Zhang, Mingrui Sun, Ge Wen, Lequan Yu, and Fan Zhang\**).
+Official code repository for the manuscript **"BrainMATCH transfers diverse brain atlases across MRI cohorts with few labeled scans"** (*Bocheng Guo, Xiyuan Zhang, Wei Zhang, Mingrui Sun, Ge Wen, Lequan Yu, and Fan Zhang\**).
 
 **BrainMATCH** is a three-stage volumetric brain parcellation framework that formulates T1-weighted MRI segmentation as support-conditioned anatomical correspondence. By decoupling domain-invariant 3D anatomical representation learning (**Stage 1**), cross-subject support–query matching (**Stage 2**), and atlas-specific volumetric decoding (**Stage 3**), BrainMATCH transfers diverse cortical, subcortical, functional, and multimodal atlas protocols (7 to 360 regions) across cohorts using a single consumer GPU.
 
