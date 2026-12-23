@@ -51,5 +51,5 @@
     "254": 44,
     "255": 45
   },
-  "note": "FreeSurfer Automatic Subcortical Segmentation (ASEG; 45 subcortical nuclei, ventricular, brainstem, and cerebellar structures; 46 output channels)."
+  "note": "FreeSurfer Automatic Subcortical Segmentation (ASEG; 45 volumetric labels covering subcortical nuclei, ventricles, brainstem, cerebellum, corpus callosum segments, and bilateral cerebral cortex and white-matter masks; 46 output channels)."
 }
